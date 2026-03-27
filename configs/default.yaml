@@ -1,0 +1,42 @@
+# Default hyperparameters shared across all Proxy-FDA experiments.
+# Dataset-specific configs inherit from this and override as needed.
+
+model:
+  name: clip
+  arch: ViT-B/32
+  pretrained: openai
+
+data:
+  data_dir: ./data
+  image_size: 224
+
+fda:
+  neighborhood_size_multiplier: 2  # K = multiplier * n (default K = 2*4 = 8)
+  tau_init: 2.302585               # log(10), LEARNABLE parameter
+  b_init: -10.0                    # LEARNABLE parameter
+
+proxy:
+  s: 0.4          # proxy ratio: n_p = floor(s * K)
+  alpha: 5.0      # variance loss weight (fixed)
+  epsilon: 1.0e-8 # numerical stability in L_var
+
+training:
+  batch_classes: 16        # m: classes per batch
+  samples_per_class: 4     # n: samples per class → B = m*n = 64
+  hard_mining_pool: 128    # C: candidate classes for hard mining
+  optimizer: sgd
+  momentum: 0.9
+  weight_decay: 1.0e-4
+  lr_schedule: cosine
+  lambda_reg: 1.0          # λ: task_loss + λ * proxy_fda_loss (tune per dataset)
+  val_split: 0.1           # held-out fraction for λ tuning
+
+evaluation:
+  eval_interval: 5         # evaluate every N epochs
+  compute_otdd: false      # expensive; enable only for Figure 3 runs
+  compute_l2: true
+  cache_dir: ./results/cache
+
+logging:
+  use_wandb: false
+  log_interval: 10         # log every N steps

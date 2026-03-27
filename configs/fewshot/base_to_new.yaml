@@ -1,0 +1,41 @@
+# Few-shot base-to-new generalization config (Table 2)
+# Classes split 50/50 into base and new halves (Zhou et al. 2022b protocol)
+
+model:
+  name: clip
+  arch: ViT-B/16   # Table 2 uses ViT-B/16
+
+fewshot:
+  shots: 16          # K shots per class (default for Table 2)
+  n_seeds: 3         # average over 3 random seeds
+  class_split: 0.5   # fraction of classes for base set
+
+# Per-method hyperparameters (override per prompt_method)
+coop:
+  prompt_length: 16
+  lr: 2.0e-3
+  epochs: 200
+
+cocoop:
+  prompt_length: 4
+  lr: 2.0e-3
+  epochs: 10
+
+vpt:
+  prompt_length: 10
+  lr: 2.5e-2
+  epochs: 50
+
+maple:
+  prompt_length: 2
+  lr: 3.5e-3
+  epochs: 20
+  depth: 9
+
+promptsrc:
+  prompt_length: 4
+  lr: 2.5e-3
+  epochs: 50
+
+proxy_fda:
+  lambda_reg: 1.0   # TODO: tune per (method, dataset)

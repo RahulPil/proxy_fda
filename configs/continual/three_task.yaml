@@ -1,0 +1,28 @@
+# Continual fine-tuning — three-task sequences (Table 3)
+# Pre-trained reference model stays FROZEN across entire sequence.
+
+model:
+  name: clip
+  arch: ViT-B/32
+
+sequences:
+  svhn_cifar10_resisc45:  [svhn, cifar10, resisc45]
+  svhn_cifar100_resisc45: [svhn, cifar100, resisc45]
+  svhn_cars_resisc45:     [svhn, cars, resisc45]
+
+# Per-task training settings (inherits from endtoend configs)
+training:
+  optimizer: sgd
+  momentum: 0.9
+  weight_decay: 1.0e-4
+  lr_schedule: cosine
+  lambda_reg: 1.0  # TODO: tune per (sequence, method)
+
+# Split ImageNet-R (Table 10) — separate sequence
+split_imagenet_r:
+  n_tasks: 10
+  classes_per_task: 20
+  epochs_per_task: 50
+  optimizer: adam
+  lr: 1.0e-4
+  lr_schedule: cosine

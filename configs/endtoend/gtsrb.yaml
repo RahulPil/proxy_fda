@@ -1,0 +1,7 @@
+# GTSRB (German Traffic Sign Recognition Benchmark) — end-to-end fine-tuning config
+# Manual download required: https://benchmark.ini.rub.de/
+dataset: gtsrb
+training:
+  epochs: 10
+  lr: 1.0e-3
+  lambda_reg: 1.0  # TODO: sweep {0.1, 0.5, 1.0, 2.0, 5.0} on val split

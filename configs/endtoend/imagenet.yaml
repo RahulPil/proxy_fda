@@ -1,0 +1,9 @@
+# ImageNet (ILSVRC2012) — end-to-end fine-tuning config
+# Manual download required: https://image-net.org/
+dataset: imagenet
+training:
+  epochs: 10
+  lr: 1.0e-4   # lower LR for large dataset
+  lambda_reg: 1.0  # TODO: sweep {0.1, 0.5, 1.0, 2.0, 5.0} on val split
+evaluation:
+  eval_interval: 2
